@@ -121,8 +121,8 @@ namespace HW1
                 {
                     Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 168);
 
-                    _imgSelf = ImageProcess.ToGrayscale(resized);
-                    picClassmate.Image = _imgSelf;
+                    _imgClassmate = ImageProcess.ToGrayscale(resized);
+                    picClassmate.Image = _imgClassmate;
                 }
             }
         }
@@ -133,11 +133,6 @@ namespace HW1
         }
 
         private void picOriginal_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnRunBlend_Click_1(object sender, EventArgs e)
         {
 
         }
