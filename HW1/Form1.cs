@@ -21,12 +21,13 @@ namespace HW1
             OpenFileDialog ofd = new OpenFileDialog();
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                using(Bitmap raw = new Bitmap(ofd.FileName)){
-                    Bitmap resized = new Bitmap(raw ,new Size(720, 720));
+                using (Bitmap raw = new Bitmap(ofd.FileName))
+                {
+                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 168);
                     _imgSelf = ImageProcess.ToGrayscale(resized);
                     picOriginal.Image = _imgSelf;
                 }
-                
+
             }
         }
 
@@ -118,7 +119,7 @@ namespace HW1
             {
                 using (Bitmap raw = new Bitmap(ofd.FileName))
                 {
-                    Bitmap resized = new Bitmap(raw, new Size(720, 720));
+                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 168);
 
                     _imgSelf = ImageProcess.ToGrayscale(resized);
                     picClassmate.Image = _imgSelf;
@@ -127,6 +128,16 @@ namespace HW1
         }
 
         private void picResult_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picOriginal_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnRunBlend_Click_1(object sender, EventArgs e)
         {
 
         }

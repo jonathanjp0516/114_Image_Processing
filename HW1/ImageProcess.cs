@@ -135,6 +135,29 @@ namespace HW1
             return result;
         }
 
+        public static Bitmap ResizeKeepAspect(Bitmap src, int maxDimension)
+        {
+            int newW, newH;
+
+            // 判斷是寬比較長，還是高比較長
+            if (src.Width > src.Height)
+            {
+                // 寬度為主，設為 maxDimension (例如 600)
+                newW = maxDimension;
+                // 高度依比例縮放： 新高 = 原高 * (新寬 / 原寬)
+                newH = (int)(src.Height * ((float)newW / src.Width));
+            }
+            else
+            {
+                // 高度為主
+                newH = maxDimension;
+                newW = (int)(src.Width * ((float)newH / src.Height));
+            }
+
+            // 建立新縮圖
+            return new Bitmap(src, new Size(newW, newH));
+        }
+
         // 作業 (2): 雙線性插值 (Bilinear Interpolation)
         public static Bitmap ZoomBilinear(Bitmap src, float k)
         {
