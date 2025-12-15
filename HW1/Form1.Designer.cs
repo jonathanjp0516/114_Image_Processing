@@ -28,16 +28,132 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            picResult = new PictureBox();
+            picOriginal = new PictureBox();
+            btnLoadSelf = new Button();
+            btnLoadClassmate = new Button();
+            txtM = new TextBox();
+            rbNearest = new RadioButton();
+            txtK = new TextBox();
+            picClassmate = new PictureBox();
+            btnRunBlend = new Button();
+            ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picOriginal).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picClassmate).BeginInit();
+            SuspendLayout();
+            // 
+            // picResult
+            // 
+            picResult.Location = new Point(420, 121);
+            picResult.Name = "picResult";
+            picResult.Size = new Size(195, 187);
+            picResult.TabIndex = 0;
+            picResult.TabStop = false;
+            picResult.Click += picResult_Click;
+            // 
+            // picOriginal
+            // 
+            picOriginal.Location = new Point(21, 121);
+            picOriginal.Name = "picOriginal";
+            picOriginal.Size = new Size(193, 187);
+            picOriginal.TabIndex = 1;
+            picOriginal.TabStop = false;
+            // 
+            // btnLoadSelf
+            // 
+            btnLoadSelf.Location = new Point(665, 244);
+            btnLoadSelf.Name = "btnLoadSelf";
+            btnLoadSelf.Size = new Size(94, 29);
+            btnLoadSelf.TabIndex = 2;
+            btnLoadSelf.Text = "image01";
+            btnLoadSelf.UseVisualStyleBackColor = true;
+            btnLoadSelf.Click += btnLoadSelf_Click;
+            // 
+            // btnLoadClassmate
+            // 
+            btnLoadClassmate.Location = new Point(665, 279);
+            btnLoadClassmate.Name = "btnLoadClassmate";
+            btnLoadClassmate.Size = new Size(94, 29);
+            btnLoadClassmate.TabIndex = 3;
+            btnLoadClassmate.Text = "image02";
+            btnLoadClassmate.UseVisualStyleBackColor = true;
+            btnLoadClassmate.Click += btnLoadClassmate_Click;
+            // 
+            // txtM
+            // 
+            txtM.Location = new Point(634, 86);
+            txtM.Name = "txtM";
+            txtM.Size = new Size(125, 27);
+            txtM.TabIndex = 4;
+            // 
+            // rbNearest
+            // 
+            rbNearest.AutoSize = true;
+            rbNearest.Location = new Point(498, 327);
+            rbNearest.Name = "rbNearest";
+            rbNearest.Size = new Size(117, 24);
+            rbNearest.TabIndex = 5;
+            rbNearest.TabStop = true;
+            rbNearest.Text = "radioButton1";
+            rbNearest.UseVisualStyleBackColor = true;
+            // 
+            // txtK
+            // 
+            txtK.Location = new Point(634, 153);
+            txtK.Name = "txtK";
+            txtK.Size = new Size(125, 27);
+            txtK.TabIndex = 6;
+            // 
+            // picClassmate
+            // 
+            picClassmate.Location = new Point(220, 121);
+            picClassmate.Name = "picClassmate";
+            picClassmate.Size = new Size(194, 187);
+            picClassmate.TabIndex = 7;
+            picClassmate.TabStop = false;
+            // 
+            // btnRunBlend
+            // 
+            btnRunBlend.Location = new Point(665, 327);
+            btnRunBlend.Name = "btnRunBlend";
+            btnRunBlend.Size = new Size(94, 29);
+            btnRunBlend.TabIndex = 8;
+            btnRunBlend.Text = "blend";
+            btnRunBlend.UseVisualStyleBackColor = true;
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnRunBlend);
+            Controls.Add(picClassmate);
+            Controls.Add(txtK);
+            Controls.Add(rbNearest);
+            Controls.Add(txtM);
+            Controls.Add(btnLoadClassmate);
+            Controls.Add(btnLoadSelf);
+            Controls.Add(picOriginal);
+            Controls.Add(picResult);
+            Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)picResult).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picOriginal).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picClassmate).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private Button button1;
+        private Button btnRunBlend;
+        private PictureBox picResult;
+        private PictureBox picOriginal;
+        private Button btnLoadSelf;
+        private Button btnLoadClassmate;
+        private TextBox txtM;
+        private RadioButton rbNearest;
+        private TextBox txtK;
+        private PictureBox picClassmate;
     }
 }
