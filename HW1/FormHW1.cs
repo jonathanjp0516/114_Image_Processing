@@ -3,14 +3,16 @@ using System.Drawing;
 using System.Windows.Forms;
 namespace HW1
 {
-    public partial class Form1 : Form
+    public partial class FormHW1 : Form
     {
         private Bitmap _imgSelf;
         private Bitmap _imgClassmate;
         private Rectangle _selectedROI;
         private bool _isSelecting = false;
         private Point _startPoint;
-        public Form1()
+
+
+        public FormHW1()
         {
             InitializeComponent();
             _selectedROI = Rectangle.Empty;
@@ -47,6 +49,8 @@ namespace HW1
             if (_imgSelf == null) return;
             _isSelecting = true;
             _startPoint = e.Location;
+            _selectedROI = Rectangle.Empty; // 清除舊框
+            picOriginal.Invalidate();       // 觸發重畫 (清除舊框視覺)
         }
 
         private void picOriginal_MouseMove(object sender, MouseEventArgs e)
@@ -57,6 +61,19 @@ namespace HW1
                 int y = Math.Min(_startPoint.Y, e.Y);
                 int w = Math.Abs(_startPoint.X - e.X);
                 int h = Math.Abs(_startPoint.Y - e.Y);
+
+                if (picOriginal.Image != null)
+                {
+                    // 確保 x, y 不小於 0
+                    x = Math.Max(0, x);
+                    y = Math.Max(0, y);
+                    // 確保寬高不超出圖片邊界
+                    w = Math.Min(w, picOriginal.Image.Width - x);
+                    h = Math.Min(h, picOriginal.Image.Height - y);
+                }
+
+                _selectedROI = new Rectangle(x, y, w, h);
+                picOriginal.Invalidate();
                 picOriginal.Refresh();
                 using (Graphics g = picOriginal.CreateGraphics())
                 {
@@ -70,15 +87,6 @@ namespace HW1
             if (_isSelecting)
             {
                 _isSelecting = false;
-                int x = Math.Min(_startPoint.X, e.X);
-                int y = Math.Min(_startPoint.Y, e.Y);
-                int w = Math.Abs(_startPoint.X - e.X);
-                int h = Math.Abs(_startPoint.Y - e.Y);
-
-                if (w > 0 && h > 0)
-                {
-                    _selectedROI = new Rectangle(x, y, w, h);
-                }
             }
         }
 
@@ -135,6 +143,25 @@ namespace HW1
         private void picOriginal_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picOriginal_Paint(object sender, PaintEventArgs e)
+        {
+            // 如果有選取範圍，且寬高大於0，就畫紅框
+            if (_selectedROI != Rectangle.Empty && _selectedROI.Width > 0 && _selectedROI.Height > 0)
+            {
+                // 使用紅色，寬度 2 的筆
+                using (Pen pen = new Pen(Color.Red, 2))
+                {
+                    // 畫在 PictureBox 上
+                    e.Graphics.DrawRectangle(pen, _selectedROI);
+                }
+            }
         }
     }
 }
