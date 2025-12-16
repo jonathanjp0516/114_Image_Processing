@@ -33,11 +33,14 @@
             btnLoadSelf = new Button();
             btnLoadClassmate = new Button();
             txtM = new TextBox();
-            rbNearest = new RadioButton();
             txtK = new TextBox();
             picClassmate = new PictureBox();
             btnRunBlend = new Button();
             btnZoom = new Button();
+            rbNearest = new CheckBox();
+            label1 = new Label();
+            label2 = new Label();
+            btnResult = new Button();
             ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picOriginal).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picClassmate).BeginInit();
@@ -45,20 +48,18 @@
             // 
             // picResult
             // 
-            picResult.Location = new Point(368, 91);
-            picResult.Margin = new Padding(3, 2, 3, 2);
+            picResult.Location = new Point(545, 121);
             picResult.Name = "picResult";
-            picResult.Size = new Size(168, 168);
+            picResult.Size = new Size(256, 256);
             picResult.TabIndex = 0;
             picResult.TabStop = false;
             picResult.Click += picResult_Click;
             // 
             // picOriginal
             // 
-            picOriginal.Location = new Point(18, 91);
-            picOriginal.Margin = new Padding(3, 2, 3, 2);
+            picOriginal.Location = new Point(21, 121);
             picOriginal.Name = "picOriginal";
-            picOriginal.Size = new Size(168, 168);
+            picOriginal.Size = new Size(256, 256);
             picOriginal.TabIndex = 1;
             picOriginal.TabStop = false;
             picOriginal.Click += picOriginal_Click;
@@ -69,10 +70,9 @@
             // 
             // btnLoadSelf
             // 
-            btnLoadSelf.Location = new Point(668, 237);
-            btnLoadSelf.Margin = new Padding(3, 2, 3, 2);
+            btnLoadSelf.Location = new Point(395, 474);
             btnLoadSelf.Name = "btnLoadSelf";
-            btnLoadSelf.Size = new Size(82, 22);
+            btnLoadSelf.Size = new Size(94, 29);
             btnLoadSelf.TabIndex = 2;
             btnLoadSelf.Text = "image01";
             btnLoadSelf.UseVisualStyleBackColor = true;
@@ -80,10 +80,9 @@
             // 
             // btnLoadClassmate
             // 
-            btnLoadClassmate.Location = new Point(667, 263);
-            btnLoadClassmate.Margin = new Padding(3, 2, 3, 2);
+            btnLoadClassmate.Location = new Point(394, 509);
             btnLoadClassmate.Name = "btnLoadClassmate";
-            btnLoadClassmate.Size = new Size(82, 22);
+            btnLoadClassmate.Size = new Size(94, 29);
             btnLoadClassmate.TabIndex = 3;
             btnLoadClassmate.Text = "image02";
             btnLoadClassmate.UseVisualStyleBackColor = true;
@@ -91,47 +90,31 @@
             // 
             // txtM
             // 
-            txtM.Location = new Point(640, 142);
-            txtM.Margin = new Padding(3, 2, 3, 2);
+            txtM.Location = new Point(363, 441);
             txtM.Name = "txtM";
-            txtM.Size = new Size(110, 23);
+            txtM.Size = new Size(125, 27);
             txtM.TabIndex = 4;
-            // 
-            // rbNearest
-            // 
-            rbNearest.AutoSize = true;
-            rbNearest.Location = new Point(442, 362);
-            rbNearest.Margin = new Padding(3, 2, 3, 2);
-            rbNearest.Name = "rbNearest";
-            rbNearest.Size = new Size(94, 19);
-            rbNearest.TabIndex = 5;
-            rbNearest.TabStop = true;
-            rbNearest.Text = "radioButton1";
-            rbNearest.UseVisualStyleBackColor = true;
             // 
             // txtK
             // 
-            txtK.Location = new Point(640, 193);
-            txtK.Margin = new Padding(3, 2, 3, 2);
+            txtK.Location = new Point(704, 441);
             txtK.Name = "txtK";
-            txtK.Size = new Size(110, 23);
+            txtK.Size = new Size(125, 27);
             txtK.TabIndex = 6;
             // 
             // picClassmate
             // 
-            picClassmate.Location = new Point(192, 91);
-            picClassmate.Margin = new Padding(3, 2, 3, 2);
+            picClassmate.Location = new Point(283, 121);
             picClassmate.Name = "picClassmate";
-            picClassmate.Size = new Size(168, 168);
+            picClassmate.Size = new Size(256, 256);
             picClassmate.TabIndex = 7;
             picClassmate.TabStop = false;
             // 
             // btnRunBlend
             // 
-            btnRunBlend.Location = new Point(668, 289);
-            btnRunBlend.Margin = new Padding(3, 2, 3, 2);
+            btnRunBlend.Location = new Point(395, 543);
             btnRunBlend.Name = "btnRunBlend";
-            btnRunBlend.Size = new Size(82, 22);
+            btnRunBlend.Size = new Size(94, 29);
             btnRunBlend.TabIndex = 8;
             btnRunBlend.Text = "blend";
             btnRunBlend.UseVisualStyleBackColor = true;
@@ -139,32 +122,72 @@
             // 
             // btnZoom
             // 
-            btnZoom.Location = new Point(668, 359);
-            btnZoom.Margin = new Padding(3, 2, 3, 2);
+            btnZoom.Location = new Point(735, 504);
             btnZoom.Name = "btnZoom";
-            btnZoom.Size = new Size(82, 22);
+            btnZoom.Size = new Size(94, 29);
             btnZoom.TabIndex = 9;
             btnZoom.Text = "button1";
             btnZoom.UseVisualStyleBackColor = true;
             btnZoom.Click += btnZoom_Click;
             // 
-            // Form1
+            // rbNearest
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            rbNearest.AutoSize = true;
+            rbNearest.Location = new Point(728, 474);
+            rbNearest.Name = "rbNearest";
+            rbNearest.Size = new Size(101, 24);
+            rbNearest.TabIndex = 10;
+            rbNearest.Text = "checkBox1";
+            rbNearest.UseVisualStyleBackColor = true;
+            rbNearest.CheckedChanged += rbNearest_CheckedChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(363, 418);
+            label1.Name = "label1";
+            label1.Size = new Size(27, 20);
+            label1.TabIndex = 11;
+            label1.Text = "(1)";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(704, 418);
+            label2.Name = "label2";
+            label2.Size = new Size(27, 20);
+            label2.TabIndex = 12;
+            label2.Text = "(2)";
+            // 
+            // btnResult
+            // 
+            btnResult.Location = new Point(12, 543);
+            btnResult.Name = "btnResult";
+            btnResult.Size = new Size(234, 29);
+            btnResult.TabIndex = 13;
+            btnResult.Text = "點擊左下角一口氣看到大結局";
+            btnResult.UseVisualStyleBackColor = true;
+            btnResult.Click += btnResult_Click;
+            // 
+            // FormHW1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(805, 440);
+            ClientSize = new Size(920, 587);
+            Controls.Add(btnResult);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(rbNearest);
             Controls.Add(btnZoom);
             Controls.Add(btnRunBlend);
             Controls.Add(picClassmate);
             Controls.Add(txtK);
-            Controls.Add(rbNearest);
             Controls.Add(txtM);
             Controls.Add(btnLoadClassmate);
             Controls.Add(btnLoadSelf);
             Controls.Add(picOriginal);
             Controls.Add(picResult);
-            Margin = new Padding(3, 2, 3, 2);
-            Name = "Form1";
+            Name = "FormHW1";
             Text = "Form1";
             Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)picResult).EndInit();
@@ -182,9 +205,12 @@
         private Button btnLoadSelf;
         private Button btnLoadClassmate;
         private TextBox txtM;
-        private RadioButton rbNearest;
         private TextBox txtK;
         private PictureBox picClassmate;
         private Button btnZoom;
+        private CheckBox rbNearest;
+        private Label label1;
+        private Label label2;
+        private Button btnResult;
     }
 }

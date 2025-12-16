@@ -25,7 +25,7 @@ namespace HW1
             {
                 using (Bitmap raw = new Bitmap(ofd.FileName))
                 {
-                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 168);
+                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 256);
                     _imgSelf = ImageProcess.ToGrayscale(resized);
                     picOriginal.Image = _imgSelf;
                 }
@@ -41,6 +41,8 @@ namespace HW1
             Bitmap result = ImageProcess.BlendImages(_imgSelf, _imgClassmate, m);
 
             picResult.Image = result;
+            string filename = $"Zoom_{m}x.jpg";
+            result.Save(filename);
         }
 
         // 3.(ROI)
@@ -118,6 +120,10 @@ namespace HW1
             }
 
             picResult.Image = result;
+
+            string algo = rbNearest.Checked ? "Nearest" : "Bilinear";
+            string filename = $"Zoom_{algo}_{k}x.jpg";
+            result.Save(filename);
         }
 
         private void btnLoadClassmate_Click(object sender, EventArgs e)
@@ -127,7 +133,7 @@ namespace HW1
             {
                 using (Bitmap raw = new Bitmap(ofd.FileName))
                 {
-                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 168);
+                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 256);
 
                     _imgClassmate = ImageProcess.ToGrayscale(resized);
                     picClassmate.Image = _imgClassmate;
@@ -162,6 +168,16 @@ namespace HW1
                     e.Graphics.DrawRectangle(pen, _selectedROI);
                 }
             }
+        }
+
+        private void rbNearest_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnResult_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }
