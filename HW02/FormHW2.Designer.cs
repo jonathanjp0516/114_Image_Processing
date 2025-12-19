@@ -38,6 +38,7 @@
             picBK = new PictureBox();
             panel1 = new Panel();
             btnToGreyScale = new Button();
+            btnSave = new Button();
             ((System.ComponentModel.ISupportInitialize)picOriginal).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
             tableLayoutPanel1.SuspendLayout();
@@ -135,6 +136,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnSave);
             panel1.Controls.Add(btnToGreyScale);
             panel1.Controls.Add(txtWindowSize);
             panel1.Controls.Add(btnLoad);
@@ -156,6 +158,16 @@
             btnToGreyScale.Text = "Greyscale";
             btnToGreyScale.UseVisualStyleBackColor = true;
             btnToGreyScale.Click += btnToGreyScale_Click;
+            // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(6, 211);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(94, 29);
+            btnSave.TabIndex = 7;
+            btnSave.Text = "save";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // FormHW2
             // 
@@ -188,5 +200,6 @@
         private Panel panel1;
         private PictureBox picBK;
         private Button btnToGreyScale;
+        private Button btnSave;
     }
 }

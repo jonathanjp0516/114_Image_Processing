@@ -76,7 +76,8 @@ namespace HW02
             System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
             sw.Start();
 
-            Bitmap result = ImageProcess.LocalHE(_imgOriginal, winSize);
+            Bitmap midLayer = ImageProcess.ToGrayscale(_imgOriginal);
+            Bitmap result = ImageProcess.LocalHE(midLayer, winSize);
 
             sw.Stop();
             this.Cursor = Cursors.Default;
@@ -95,6 +96,11 @@ namespace HW02
 
             Bitmap result = ImageProcess.ToGrayscale(_imgOriginal);
             picBK.Image = result;
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }
