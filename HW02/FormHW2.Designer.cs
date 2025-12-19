@@ -36,35 +36,40 @@
             txtWindowSize = new TextBox();
             tableLayoutPanel1 = new TableLayoutPanel();
             panel1 = new Panel();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)picOriginal).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // picOriginal
             // 
-            picOriginal.Location = new Point(3, 3);
+            picOriginal.Location = new Point(417, 4);
+            picOriginal.Margin = new Padding(3, 4, 3, 4);
             picOriginal.Name = "picOriginal";
-            picOriginal.Size = new Size(296, 296);
+            picOriginal.Size = new Size(408, 395);
             picOriginal.SizeMode = PictureBoxSizeMode.Zoom;
             picOriginal.TabIndex = 0;
             picOriginal.TabStop = false;
             // 
             // picResult
             // 
-            picResult.Location = new Point(305, 3);
+            picResult.Location = new Point(831, 4);
+            picResult.Margin = new Padding(3, 4, 3, 4);
             picResult.Name = "picResult";
-            picResult.Size = new Size(296, 296);
+            picResult.Size = new Size(408, 405);
             picResult.SizeMode = PictureBoxSizeMode.Zoom;
             picResult.TabIndex = 1;
             picResult.TabStop = false;
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(3, 32);
+            btnLoad.Location = new Point(3, 43);
+            btnLoad.Margin = new Padding(3, 4, 3, 4);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(96, 30);
+            btnLoad.Size = new Size(110, 40);
             btnLoad.TabIndex = 2;
             btnLoad.Text = "Load";
             btnLoad.UseVisualStyleBackColor = true;
@@ -72,9 +77,10 @@
             // 
             // btnGlobalHE
             // 
-            btnGlobalHE.Location = new Point(101, 4);
+            btnGlobalHE.Location = new Point(3, 91);
+            btnGlobalHE.Margin = new Padding(3, 4, 3, 4);
             btnGlobalHE.Name = "btnGlobalHE";
-            btnGlobalHE.Size = new Size(96, 22);
+            btnGlobalHE.Size = new Size(110, 29);
             btnGlobalHE.TabIndex = 3;
             btnGlobalHE.Text = "GHE";
             btnGlobalHE.UseVisualStyleBackColor = true;
@@ -82,9 +88,10 @@
             // 
             // btnLocalHE
             // 
-            btnLocalHE.Location = new Point(100, 32);
+            btnLocalHE.Location = new Point(2, 129);
+            btnLocalHE.Margin = new Padding(3, 4, 3, 4);
             btnLocalHE.Name = "btnLocalHE";
-            btnLocalHE.Size = new Size(97, 23);
+            btnLocalHE.Size = new Size(111, 31);
             btnLocalHE.TabIndex = 4;
             btnLocalHE.Text = "LHE";
             btnLocalHE.UseVisualStyleBackColor = true;
@@ -92,25 +99,29 @@
             // 
             // txtWindowSize
             // 
-            txtWindowSize.Location = new Point(3, 3);
+            txtWindowSize.Location = new Point(3, 4);
+            txtWindowSize.Margin = new Padding(3, 4, 3, 4);
             txtWindowSize.Name = "txtWindowSize";
-            txtWindowSize.Size = new Size(100, 23);
+            txtWindowSize.Size = new Size(114, 27);
             txtWindowSize.TabIndex = 5;
             txtWindowSize.Text = "7";
             // 
             // tableLayoutPanel1
             // 
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Controls.Add(picOriginal, 0, 0);
-            tableLayoutPanel1.Controls.Add(picResult, 1, 0);
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.Controls.Add(picResult, 2, 0);
+            tableLayoutPanel1.Controls.Add(pictureBox1, 0, 0);
+            tableLayoutPanel1.Controls.Add(picOriginal, 1, 0);
             tableLayoutPanel1.Dock = DockStyle.Left;
             tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 1;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel1.Size = new Size(605, 450);
+            tableLayoutPanel1.Size = new Size(1242, 801);
             tableLayoutPanel1.TabIndex = 6;
             // 
             // panel1
@@ -120,18 +131,28 @@
             panel1.Controls.Add(btnLocalHE);
             panel1.Controls.Add(btnGlobalHE);
             panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(605, 0);
+            panel1.Location = new Point(1242, 0);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(195, 100);
+            panel1.Size = new Size(334, 409);
             panel1.TabIndex = 7;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(3, 3);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(408, 396);
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
             // 
             // FormHW2
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1576, 801);
             Controls.Add(panel1);
             Controls.Add(tableLayoutPanel1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormHW2";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)picOriginal).EndInit();
@@ -139,6 +160,7 @@
             tableLayoutPanel1.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -152,5 +174,6 @@
         private TextBox txtWindowSize;
         private TableLayoutPanel tableLayoutPanel1;
         private Panel panel1;
+        private PictureBox pictureBox1;
     }
 }
