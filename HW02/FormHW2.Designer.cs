@@ -35,18 +35,19 @@
             btnLocalHE = new Button();
             txtWindowSize = new TextBox();
             tableLayoutPanel1 = new TableLayoutPanel();
+            picBK = new PictureBox();
             panel1 = new Panel();
-            pictureBox1 = new PictureBox();
+            btnToGreyScale = new Button();
             ((System.ComponentModel.ISupportInitialize)picOriginal).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
             tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picBK).BeginInit();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // picOriginal
             // 
-            picOriginal.Location = new Point(417, 4);
+            picOriginal.Location = new Point(3, 4);
             picOriginal.Margin = new Padding(3, 4, 3, 4);
             picOriginal.Name = "picOriginal";
             picOriginal.Size = new Size(408, 395);
@@ -77,7 +78,7 @@
             // 
             // btnGlobalHE
             // 
-            btnGlobalHE.Location = new Point(3, 91);
+            btnGlobalHE.Location = new Point(3, 126);
             btnGlobalHE.Margin = new Padding(3, 4, 3, 4);
             btnGlobalHE.Name = "btnGlobalHE";
             btnGlobalHE.Size = new Size(110, 29);
@@ -88,7 +89,7 @@
             // 
             // btnLocalHE
             // 
-            btnLocalHE.Location = new Point(2, 129);
+            btnLocalHE.Location = new Point(3, 173);
             btnLocalHE.Margin = new Padding(3, 4, 3, 4);
             btnLocalHE.Name = "btnLocalHE";
             btnLocalHE.Size = new Size(111, 31);
@@ -113,8 +114,8 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel1.Controls.Add(picResult, 2, 0);
-            tableLayoutPanel1.Controls.Add(pictureBox1, 0, 0);
-            tableLayoutPanel1.Controls.Add(picOriginal, 1, 0);
+            tableLayoutPanel1.Controls.Add(picBK, 1, 0);
+            tableLayoutPanel1.Controls.Add(picOriginal, 0, 0);
             tableLayoutPanel1.Dock = DockStyle.Left;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Margin = new Padding(3, 4, 3, 4);
@@ -124,8 +125,17 @@
             tableLayoutPanel1.Size = new Size(1242, 801);
             tableLayoutPanel1.TabIndex = 6;
             // 
+            // picBK
+            // 
+            picBK.Location = new Point(417, 3);
+            picBK.Name = "picBK";
+            picBK.Size = new Size(408, 396);
+            picBK.TabIndex = 2;
+            picBK.TabStop = false;
+            // 
             // panel1
             // 
+            panel1.Controls.Add(btnToGreyScale);
             panel1.Controls.Add(txtWindowSize);
             panel1.Controls.Add(btnLoad);
             panel1.Controls.Add(btnLocalHE);
@@ -137,13 +147,15 @@
             panel1.Size = new Size(334, 409);
             panel1.TabIndex = 7;
             // 
-            // pictureBox1
+            // btnToGreyScale
             // 
-            pictureBox1.Location = new Point(3, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(408, 396);
-            pictureBox1.TabIndex = 2;
-            pictureBox1.TabStop = false;
+            btnToGreyScale.Location = new Point(6, 90);
+            btnToGreyScale.Name = "btnToGreyScale";
+            btnToGreyScale.Size = new Size(94, 29);
+            btnToGreyScale.TabIndex = 6;
+            btnToGreyScale.Text = "Greyscale";
+            btnToGreyScale.UseVisualStyleBackColor = true;
+            btnToGreyScale.Click += btnToGreyScale_Click;
             // 
             // FormHW2
             // 
@@ -158,9 +170,9 @@
             ((System.ComponentModel.ISupportInitialize)picOriginal).EndInit();
             ((System.ComponentModel.ISupportInitialize)picResult).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)picBK).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -174,6 +186,7 @@
         private TextBox txtWindowSize;
         private TableLayoutPanel tableLayoutPanel1;
         private Panel panel1;
-        private PictureBox pictureBox1;
+        private PictureBox picBK;
+        private Button btnToGreyScale;
     }
 }

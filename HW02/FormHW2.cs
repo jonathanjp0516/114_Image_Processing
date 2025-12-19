@@ -25,7 +25,8 @@ namespace HW02
                 {
                     Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 512);
 
-                    _imgOriginal = ImageProcess.ToGrayscale(resized);
+                    //_imgOriginal = ImageProcess.ToGrayscale(resized);
+                    _imgOriginal = new Bitmap(resized);
                 }
 
                 picOriginal.Image = _imgOriginal;
@@ -82,6 +83,18 @@ namespace HW02
             this.Text = $"運算完成！耗時: {sw.ElapsedMilliseconds} ms";
 
             picResult.Image = result;
+        }
+
+        private void btnToGreyScale_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null)
+            {
+                MessageBox.Show("請先載入圖片！");
+                return;
+            }
+
+            Bitmap result = ImageProcess.ToGrayscale(_imgOriginal);
+            picBK.Image = result;
         }
     }
 }
