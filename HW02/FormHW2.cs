@@ -7,6 +7,7 @@ namespace HW02
     public partial class FormHW2 : Form
     {
         private Bitmap _imgOriginal;
+        int picnum = 0;
 
         public FormHW2()
         {
@@ -45,6 +46,10 @@ namespace HW02
 
             Bitmap result = ImageProcess.GlobalHE(_imgOriginal);
             picResult.Image = result;
+            string algo = "GHE";
+            string filename = $"{algo}{picnum}.jpg";
+            result.Save(filename);
+            picnum++;
         }
 
         // 3.HE (Local)
@@ -78,6 +83,10 @@ namespace HW02
 
             Bitmap midLayer = ImageProcess.ToGrayscale(_imgOriginal);
             Bitmap result = ImageProcess.LocalHE(midLayer, winSize);
+            string algo = "LHE";
+            string filename = $"{algo}{picnum}_{winSize}.jpg";
+            result.Save(filename);
+            picnum++;
 
             sw.Stop();
             this.Cursor = Cursors.Default;
@@ -96,6 +105,11 @@ namespace HW02
 
             Bitmap result = ImageProcess.ToGrayscale(_imgOriginal);
             picBK.Image = result;
+
+            string algo = "greyed";
+            string filename = $"{algo}{picnum}.jpg";
+            result.Save(filename);
+            picnum++;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
