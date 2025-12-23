@@ -1,8 +1,8 @@
 namespace HW03
 {
-    public partial class Form1 : Form
+    public partial class FormHW3 : Form
     {
-        public Form1()
+        public FormHW3()
         {
             InitializeComponent();
         }

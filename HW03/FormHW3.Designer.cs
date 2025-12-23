@@ -1,6 +1,6 @@
 ﻿namespace HW03
 {
-    partial class Form1
+    partial class FormHW3
     {
         /// <summary>
         ///  Required designer variable.
