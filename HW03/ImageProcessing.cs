@@ -35,6 +35,24 @@ public static class ImageProcess
         return dst;
     }
 
+    public static Bitmap ResizeKeepAspect(Bitmap src, int maxDimension)
+    {
+        if (src.Width <= maxDimension && src.Height <= maxDimension) return new Bitmap(src);
+
+        int newW, newH;
+        if (src.Width > src.Height)
+        {
+            newW = maxDimension;
+            newH = (int)(src.Height * ((float)newW / src.Width));
+        }
+        else
+        {
+            newH = maxDimension;
+            newW = (int)(src.Width * ((float)newH / src.Height));
+        }
+        return new Bitmap(src, new Size(newW, newH));
+    }
+
     // ----------------------------------------------------
     // 作業 (1): Spatial Lowpass Filter (平均濾波器)
     // ----------------------------------------------------
@@ -308,6 +326,69 @@ public static class ImageProcess
         }
         src.UnlockBits(srcData);
         dst.UnlockBits(dstData);
+        return dst;
+    }
+
+    // ==========================================
+    // 作業 (4): Sharpening / High-Boost Filter
+    // 依賴作業(1)的 BoxFilter 來產生 Lowpass 影像
+    // 公式: Result = A * Original - Lowpass
+    // ------------------------------------------
+    // Task 1 (Highpass Sharpening) 通常等同於 A = 2.0
+    // Task 2 (High-Boost) 則是指定 A = 1.2, A = 3.0 等等
+    // ==========================================
+    public static Bitmap ApplyHighBoost(Bitmap src, int maskSize, float A)
+    {
+        // 1. 先利用 BoxFilter 取得模糊影像 (Lowpass)
+        Bitmap blur = BoxFilter(src, maskSize);
+
+        int w = src.Width;
+        int h = src.Height;
+        Bitmap dst = new Bitmap(w, h, PixelFormat.Format24bppRgb);
+
+        BitmapData srcData = src.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
+        BitmapData blurData = blur.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format24bppRgb);
+        BitmapData dstData = dst.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.WriteOnly, PixelFormat.Format24bppRgb);
+
+        unsafe
+        {
+            byte* pSrc = (byte*)srcData.Scan0;
+            byte* pBlur = (byte*)blurData.Scan0;
+            byte* pDst = (byte*)dstData.Scan0;
+            int stride = srcData.Stride; // 假設全部 stride 一樣
+
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    int idx = y * stride + x * 3;
+
+                    // 對 RGB 三個通道做 High-Boost 運算
+                    for (int c = 0; c < 3; c++)
+                    {
+                        byte original = pSrc[idx + c];
+                        byte lowpass = pBlur[idx + c];
+
+                        // 公式: A * Original - Lowpass
+                        float val = A * original - lowpass;
+
+                        // 截斷處理 (Clamp) 0~255
+                        if (val > 255) val = 255;
+                        if (val < 0) val = 0;
+
+                        pDst[idx + c] = (byte)val;
+                    }
+                }
+            }
+        }
+
+        src.UnlockBits(srcData);
+        blur.UnlockBits(blurData);
+        dst.UnlockBits(dstData);
+
+        // blur 是一張暫存圖片，用完要釋放記憶體
+        blur.Dispose();
+
         return dst;
     }
 }

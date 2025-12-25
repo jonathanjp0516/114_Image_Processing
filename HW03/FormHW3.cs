@@ -19,13 +19,19 @@ namespace HW03
         private void btnLoad_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "Image Files|*.jpg;*.png;*.bmp";
+
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                Bitmap raw = new Bitmap(ofd.FileName);
-                _imgOriginal = ImageProcess.ToGrayscale(raw);
-                picOriginal.Image = _imgOriginal;
+                using (Bitmap raw = new Bitmap(ofd.FileName))
+                {
+                    Bitmap resized = ImageProcess.ResizeKeepAspect(raw, 512);
 
-                _imgNoisy = null;
+                    _imgOriginal = ImageProcess.ToGrayscale(resized);
+                    //_imgOriginal = new Bitmap(resized);
+                }
+
+                picOriginal.Image = _imgOriginal;
                 picResult.Image = null;
             }
         }
@@ -110,6 +116,74 @@ namespace HW03
 
             // T=4
             Bitmap result = ImageProcess.AlphaTrimmedMeanFilter(_imgNoisy, 4);
+            picResult.Image = result;
+        }
+
+        private void btnSharpen3x3_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+            // 執行 High-Boost, Mask=3, A=2
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 1.0f);
+            picResult.Image = result;
+        }
+
+        private void btnSharpen5x5_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+            // 執行 High-Boost, Mask=5, A=2
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 5, 1.0f);
+            picResult.Image = result;
+        }
+
+        private void btnSharpen7x7_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+            // 執行 High-Boost, Mask=7, A=2
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 7, 1.0f);
+            picResult.Image = result;
+        }
+
+        // ==========================================
+        // 作業 (4) - 2: Spatial High-Boost Filter
+        // 題目要求 Mask=3x3, A=1.2, A=3
+        // ==========================================
+        private void btnBoostA12_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+
+            // 設定 UI 文字框同步顯示 (選擇性)
+            txtBoostA.Text = "1.2";
+
+            // Mask 固定 3x3, A = 1.2
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 1.2f);
+            picResult.Image = result;
+        }
+
+        private void btnBoostA30_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+
+            txtBoostA.Text = "3.0";
+
+            // Mask 固定 3x3, A = 3.0 (這個會變很銳利)
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 3.0f);
+            picResult.Image = result;
+        }
+
+        // 額外功能：自訂 A 值執行按鈕 (如果你有拉這個按鈕的話)
+        private void btnRunBoost_Click(object sender, EventArgs e)
+        {
+            if (_imgOriginal == null) return;
+
+            float A;
+            if (!float.TryParse(txtBoostA.Text, out A))
+            {
+                MessageBox.Show("請輸入正確的 A 值 (例如 1.5)");
+                return;
+            }
+
+            // 使用自訂的 A 值
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, A);
             picResult.Image = result;
         }
     }
