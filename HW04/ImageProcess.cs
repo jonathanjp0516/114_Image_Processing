@@ -4,7 +4,6 @@ using System.Drawing.Imaging;
 
 public static class ImageProcess
 {
-    // 轉灰階 (邊緣偵測前置作業)
     public static Bitmap ToGrayscale(Bitmap source)
     {
         int w = source.Width;
@@ -32,10 +31,25 @@ public static class ImageProcess
         return dst;
     }
 
-    // ==========================================
-    // 通用卷積運算 (Convolution 3x3)
-    // weight: 總權重 (通常 Laplacian 為 1，邊緣偵測為 1 或不做除法)
-    // ==========================================
+    public static Bitmap ResizeKeepAspect(Bitmap src, int maxDimension)
+    {
+        if (src.Width <= maxDimension && src.Height <= maxDimension) return new Bitmap(src);
+
+        int newW, newH;
+        if (src.Width > src.Height)
+        {
+            newW = maxDimension;
+            newH = (int)(src.Height * ((float)newW / src.Width));
+        }
+        else
+        {
+            newH = maxDimension;
+            newW = (int)(src.Width * ((float)newH / src.Height));
+        }
+        return new Bitmap(src, new Size(newW, newH));
+    }
+
+    //Convolution 3x3
     public static Bitmap ApplyConvolution(Bitmap src, int[,] mask, int weight = 1, bool isAbs = true)
     {
         int w = src.Width;
@@ -61,7 +75,7 @@ public static class ImageProcess
                     for (int ky = -r; ky <= r; ky++)
                     {
                         int ny = y + ky;
-                        if (ny < 0) ny = 0;      // 邊界處理 (Clamp)
+                        if (ny < 0) ny = 0;      // Clamp
                         if (ny >= h) ny = h - 1;
 
                         for (int kx = -r; kx <= r; kx++)
@@ -70,16 +84,14 @@ public static class ImageProcess
                             if (nx < 0) nx = 0;
                             if (nx >= w) nx = w - 1;
 
-                            // 取灰階值
                             int val = pSrc[ny * stride + nx * 3];
-                            // 卷積運算
+
                             sum += val * mask[ky + r, kx + r];
                         }
                     }
 
-                    // 處理結果
                     if (weight != 0) sum /= weight;
-                    if (isAbs) sum = Math.Abs(sum); // 邊緣偵測通常取絕對值
+                    if (isAbs) sum = Math.Abs(sum);
 
                     if (sum > 255) sum = 255;
                     if (sum < 0) sum = 0;
@@ -89,15 +101,13 @@ public static class ImageProcess
                 }
             }
         }
-        source.UnlockBits(srcData);
+        src.UnlockBits(srcData);
         dst.UnlockBits(dstData);
         return dst;
     }
 
-    // ==========================================
-    // 計算梯度 magnitude (合併 Gx 和 Gy)
+    // magnitude
     // G = |Gx| + |Gy| (近似值，速度快) 或 sqrt(Gx^2 + Gy^2)
-    // ==========================================
     public static Bitmap CombineGradients(Bitmap src, int[,] maskX, int[,] maskY)
     {
         int w = src.Width;
@@ -135,7 +145,7 @@ public static class ImageProcess
                         }
                     }
 
-                    // 計算 Magnitude
+                    //Magnitude
                     int magnitude = Math.Abs(sumX) + Math.Abs(sumY);
                     if (magnitude > 255) magnitude = 255;
 
@@ -144,7 +154,7 @@ public static class ImageProcess
                 }
             }
         }
-        source.UnlockBits(srcData);
+        src.UnlockBits(srcData);
         dst.UnlockBits(dstData);
         return dst;
     }

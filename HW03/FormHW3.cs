@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Security.Policy;
 using System.Windows.Forms;
 
 namespace HW03
@@ -46,7 +47,7 @@ namespace HW03
             Bitmap result = ImageProcess.BoxFilter(_imgOriginal, size);
             picResult.Image = result;
 
-            // result.Save($"Lowpass_{size}x{size}.jpg");
+            result.Save($"Lowpass_{size}x{size}.jpg");
         }
 
         //Median Filter
@@ -60,6 +61,7 @@ namespace HW03
             _imgNoisy = ImageProcess.AddImpulseNoise(_imgOriginal, 0.05f, 0.10f);
 
             picResult.Image = _imgNoisy;
+            _imgNoisy.Save($"ImpulseNoise.jpg");
             MessageBox.Show("已加入 15% 椒鹽雜訊，請接著按濾波按鈕。");
         }
 
@@ -69,6 +71,7 @@ namespace HW03
 
             Bitmap result = ImageProcess.MedianFilter(_imgNoisy, 3);
             picResult.Image = result;
+            result.Save($"MedianFilter_3.jpg");
         }
 
         private void btnMedian5x5_Click(object sender, EventArgs e)
@@ -77,6 +80,7 @@ namespace HW03
 
             Bitmap result = ImageProcess.MedianFilter(_imgNoisy, 5);
             picResult.Image = result;
+            result.Save($"MedianFilter_5.jpg");
         }
         //Alpha-Trimmed Filter
 
@@ -89,6 +93,7 @@ namespace HW03
             _imgNoisy = ImageProcess.AddMixedNoise(_imgOriginal);
 
             picResult.Image = _imgNoisy;
+            _imgNoisy.Save($"MixedNoise.jpg");
             MessageBox.Show("已加入混合雜訊 (高斯+椒鹽)，請接著按濾波按鈕。");
         }
 
@@ -98,6 +103,7 @@ namespace HW03
 
             // T=1
             Bitmap result = ImageProcess.AlphaTrimmedMeanFilter(_imgNoisy, 1);
+            result.Save($"AlphaTrimmedMeanFilter_1.jpg");
             picResult.Image = result;
         }
 
@@ -107,6 +113,7 @@ namespace HW03
 
             // T=2
             Bitmap result = ImageProcess.AlphaTrimmedMeanFilter(_imgNoisy, 2);
+            result.Save($"AlphaTrimmedMeanFilter_2.jpg");
             picResult.Image = result;
         }
 
@@ -116,6 +123,7 @@ namespace HW03
 
             // T=4
             Bitmap result = ImageProcess.AlphaTrimmedMeanFilter(_imgNoisy, 4);
+            result.Save($"AlphaTrimmedMeanFilter_4.jpg");
             picResult.Image = result;
         }
 
@@ -125,6 +133,7 @@ namespace HW03
             // 執行 High-Boost, Mask=3, A=2
             Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 1.0f);
             picResult.Image = result;
+            result.Save($"Sharpended3x3.jpg");
         }
 
         private void btnSharpen5x5_Click(object sender, EventArgs e)
@@ -133,6 +142,7 @@ namespace HW03
             // 執行 High-Boost, Mask=5, A=2
             Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 5, 1.0f);
             picResult.Image = result;
+            result.Save($"Sharpended5x5.jpg");
         }
 
         private void btnSharpen7x7_Click(object sender, EventArgs e)
@@ -141,22 +151,20 @@ namespace HW03
             // 執行 High-Boost, Mask=7, A=2
             Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 7, 1.0f);
             picResult.Image = result;
+            result.Save($"Sharpended7x7.jpg");
         }
 
-        // ==========================================
-        // 作業 (4) - 2: Spatial High-Boost Filter
-        // 題目要求 Mask=3x3, A=1.2, A=3
-        // ==========================================
+        //Spatial High-Boost Filter
+        //Mask=3x3, A=1.2, A=3
         private void btnBoostA12_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
 
-            // 設定 UI 文字框同步顯示 (選擇性)
-            txtBoostA.Text = "1.2";
+            txtBoostA.Text = "1.0";
 
-            // Mask 固定 3x3, A = 1.2
-            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 1.2f);
+            Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 1.0f);
             picResult.Image = result;
+            result.Save($"HighBoost1.jpg");
         }
 
         private void btnBoostA30_Click(object sender, EventArgs e)
@@ -165,12 +173,12 @@ namespace HW03
 
             txtBoostA.Text = "3.0";
 
-            // Mask 固定 3x3, A = 3.0 (這個會變很銳利)
+            // Mask 3x3, A = 3.0
             Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, 3.0f);
             picResult.Image = result;
+            result.Save($"HighBoost3.jpg");
         }
 
-        // 額外功能：自訂 A 值執行按鈕 (如果你有拉這個按鈕的話)
         private void btnRunBoost_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
@@ -182,9 +190,9 @@ namespace HW03
                 return;
             }
 
-            // 使用自訂的 A 值
             Bitmap result = ImageProcess.ApplyHighBoost(_imgOriginal, 3, A);
             picResult.Image = result;
+            result.Save($"HighBoostA_{A}.jpg");
         }
     }
 }
