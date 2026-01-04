@@ -44,7 +44,7 @@ namespace HW04
             if (_imgOriginal == null) return;
             Bitmap result = ImageProcess.ApplyConvolution(_imgOriginal, PrewittV);
             picResult.Image = result;
-            result.Save($"ConvolutionV.jpg");
+            //result.Save($"ConvolutionV.jpg");
         }
         private void btnPrewittH_Click(object sender, EventArgs e)
         {
@@ -55,13 +55,17 @@ namespace HW04
         {
             if (_imgOriginal == null) return;
             // 這裡示範其中一個對角線方向
-            picResult.Image = ImageProcess.ApplyConvolution(_imgOriginal, PrewittD1);
+            Bitmap result = ImageProcess.CombineGradients(_imgOriginal, PrewittD1, PrewittD2);
+            picResult.Image = result;
+            result.Save($"Prewitt_Diag_Combined.jpg");
         }
         private void btnPrewittAll_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
             // 合併 水平 與 垂直，顯示完整輪廓
-            picResult.Image = ImageProcess.CombineGradients(_imgOriginal, PrewittH, PrewittV);
+            Bitmap result = ImageProcess.CombineGradients(_imgOriginal, PrewittH, PrewittV);
+            picResult.Image = result;
+            result.Save($"Prewitt_Combined.jpg");
         }
 
         // ==========================================
@@ -87,13 +91,17 @@ namespace HW04
         private void btnSobelDiag_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
-            picResult.Image = ImageProcess.ApplyConvolution(_imgOriginal, SobelD1);
+            Bitmap result = ImageProcess.ApplyConvolution(_imgOriginal, SobelD1);
+            picResult.Image = result;
+            result.Save($"Sobel_Diag.jpg");
         }
         private void btnSobelAll_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
             // 合併 水平 與 垂直
-            picResult.Image = ImageProcess.CombineGradients(_imgOriginal, SobelH, SobelV);
+            Bitmap result = ImageProcess.CombineGradients(_imgOriginal, SobelH, SobelV);
+            picResult.Image = result;
+            result.Save($"Sobel_Combined.jpg");
         }
 
         // ==========================================
@@ -111,13 +119,17 @@ namespace HW04
             // Laplacian 的結果可能包含負值，ApplyConvolution 預設有做 Abs 處理
             // 但這兩個 Mask 是 Sharpening Mask，總和為 1，不需要 Abs 也能顯示正常影像
             // 這裡直接套用即可
-            picResult.Image = ImageProcess.ApplyConvolution(_imgOriginal, LapA, 1, false);
+            Bitmap result = ImageProcess.ApplyConvolution(_imgOriginal, LapA, 1, false);
+            picResult.Image = result;
+            result.Save($"LaplacianA_Sharpened.jpg");
         }
 
         private void btnLaplacianB_Click(object sender, EventArgs e)
         {
             if (_imgOriginal == null) return;
-            picResult.Image = ImageProcess.ApplyConvolution(_imgOriginal, LapB, 1, false);
+            Bitmap result = ImageProcess.ApplyConvolution(_imgOriginal, LapB, 1, false);
+            picResult.Image = result;
+            result.Save($"LaplacianB_Sharpened.jpg");
         }
     }
 }

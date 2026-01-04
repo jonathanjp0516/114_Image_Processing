@@ -2,5 +2,6 @@
   <Project Path="HW02/HW02.csproj" Id="9d30f460-0e9a-46cd-b502-8ef7077f0b5f" />
   <Project Path="HW03/HW03.csproj" />
   <Project Path="HW04/HW05.csproj" Id="3de3a812-7747-4585-a014-222082c90803" />
+  <Project Path="HW06/HW06.csproj" Id="3d25df66-0549-4ecf-aa7f-85ea93971b40" />
   <Project Path="HW1/HW1.csproj" />
 </Solution>
